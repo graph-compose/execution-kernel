@@ -1,0 +1,34 @@
+{
+  "extends": "@tsconfig/node18/tsconfig.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "declaration": true,
+    "composite": true,
+    "sourceMap": true,
+    "inlineSourceMap": false,
+    "declarationMap": true,
+    "types": ["node", "jest"]
+  },
+  "include": [
+    "src/index.ts",
+    "src/types.ts",
+    "src/graph.ts",
+    "src/state.ts",
+    "src/validation.ts",
+    "src/scheduler.ts",
+    "src/orchestrator.ts",
+    "src/plugins.ts",
+    "src/handlers/index.ts",
+    "src/handlers/httpNodeHandler.ts",
+    "src/temporal/index.ts",
+    "src/temporal/workflow.ts",
+    "src/temporal/queries.ts",
+    "src/activities/index.ts",
+    "src/activities/types.ts",
+    "src/activities/httpCall.ts",
+    "src/activities/resolveExpression.ts",
+    "src/__tests__/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist"]
+}

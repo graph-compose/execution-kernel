@@ -1,0 +1,90 @@
+{
+  "name": "@graph-compose/execution-kernel",
+  "version": "0.1.0",
+  "description": "Shared execution kernel — graph building, scheduling, validation, and state primitives for workflow DAG execution",
+  "license": "AGPL-3.0-only",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/graph-compose/graph-compose.git",
+    "directory": "packages/oss/execution-kernel"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./activities": {
+      "types": "./dist/activities/index.d.ts",
+      "default": "./dist/activities/index.js"
+    },
+    "./temporal": {
+      "types": "./dist/temporal/index.d.ts",
+      "default": "./dist/temporal/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build tsconfig.build.json",
+    "watch": "tsc --build --watch",
+    "dev": "tsc --build --watch",
+    "lint": "eslint src",
+    "test": "jest --verbose --runInBand",
+    "test:parity": "jest --verbose --runInBand \"src/__tests__/runtime/parityRuntimeCore.test.ts\""
+  },
+  "dependencies": {
+    "@graph-compose/core": "workspace:*",
+    "graphlib": "^2.1.8"
+  },
+  "peerDependencies": {
+    "@temporalio/common": "^1.10.0",
+    "@temporalio/workflow": "^1.10.0"
+  },
+  "optionalDependencies": {
+    "axios": "^1.7.9"
+  },
+  "devDependencies": {
+    "@temporalio/common": "^1.10.0",
+    "@temporalio/testing": "^1.11.7",
+    "@temporalio/worker": "^1.10.0",
+    "@temporalio/workflow": "^1.10.0",
+    "@types/graphlib": "^2.1.12",
+    "@types/jest": "^29.5.14",
+    "@types/node": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.7.3",
+    "@typescript-eslint/parser": "^6.7.3",
+    "eslint": "^7.32.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.1",
+    "typescript": "^5.0.4"
+  },
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/__tests__/**/*.test.ts"
+    ],
+    "moduleFileExtensions": [
+      "ts",
+      "js",
+      "json"
+    ],
+    "transform": {
+      "^.+\\.ts$": [
+        "ts-jest",
+        {
+          "tsconfig": "tsconfig.json"
+        }
+      ]
+    }
+  }
+}
