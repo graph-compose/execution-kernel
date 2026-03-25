@@ -16,8 +16,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/graph-compose/graph-compose.git",
-    "directory": "packages/oss/execution-kernel"
+    "url": "https://github.com/graph-compose/execution-kernel.git"
   },
   "exports": {
     ".": {
